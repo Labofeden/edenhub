@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdenHub Tools Marketplace</title>
+<style>
+  /* Steve Jobs-inspired design philosophy: simplicity, elegance, focus */
+  :root {
+    --primary: #000;
+    --secondary: #fff;
+    --accent: #007AFF;
+    --gray-1: #f5f5f7;
+    --gray-2: #e8e8ed;
+    --gray-3: #86868b;
+    --gray-4: #515154;
+    --success: #34C759;
+    --warning: #FF9500;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --radius: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #fff;
+      --secondary: #000;
+      --gray-1: #1C1C1E;
+      --gray-2: #2C2C2E;
+      --gray-3: #8E8E93;
+      --gray-4: #AEAEB2;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--gray-1);
+    color: var(--primary);
+    line-height: 1.5;
+    padding-bottom: 80px;
+  }
+
+  /* Typography - Clean and hierarchical */
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: var(--gray-3);
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  /* Header - Minimal and elegant */
+  header {
+    background: var(--secondary);
+    padding: 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Container - Clean and spacious */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  /* Forms - Minimal and functional */
+  .input-field {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius);
+    font-size: 16px;
+    background: var(--secondary);
+    color: var(--primary);
+    margin-bottom: 16px;
+    transition: var(--transition);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2);
+  }
+
+  textarea.input-field {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  /* Buttons - Simple, elegant, with purpose */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    background: var(--primary);
+    color: var(--secondary);
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #0062CC;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--gray-2);
+    color: var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--gray-3);
+  }
+
+  .btn-sm {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  /* Admin Panel */
+  #loginPanel {
+    background: var(--secondary);
+    padding: 32px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    max-width: 400px;
+    margin: 32px auto;
+  }
+
+  #adminPanel {
+    display: none;
+    background: var(--secondary);
+    padding: 32px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .form-group {
+    margin-bottom: 24px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--gray-3);
+  }
+
+  .tool-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  #toolList {
+    margin-top: 32px;
+  }
+
+  .tool-item {
+    padding: 20px;
+    border: 1px solid var(--gray-2);
+    margin-bottom: 16px;
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+  }
+
+  .tool-item:hover {
+    background: var(--gray-1);
+  }
+
+  .tool-info {
+    flex: 1;
+  }
+
+  .tool-actions-right {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Filter Section - Clean and functional */
+  .filter-section {
+    background: var(--secondary);
+    padding: 24px;
+    border-radius: var(--radius);
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .filter-title {
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .filter-group {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--gray-3);
+    font-size: 14px;
+  }
+
+  .filter-select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius);
+    background: var(--secondary);
+    color: var(--primary);
+    font-size: 15px;
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  /* Tool Cards - Clean, focused, elegant */
+  #customerPanel {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .toolCard {
+    background: var(--secondary);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toolCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .tool-media {
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gray-2);
+  }
+
+  .tool-media img,
+  .tool-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tool-content {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool-price {
+    font-weight: 600;
+    font-size: 20px;
+    margin: 8px 0 16px;
+    color: var(--primary);
+  }
+
+  .tool-date {
+    font-size: 14px;
+    color: var(--gray-3);
+    margin-bottom: 20px;
+  }
+
+  .tool-actions-bottom {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    flex: 1;
+    transition: var(--transition);
+    gap: 8px;
+  }
+
+  .whatsapp-link {
+    background: var(--success);
+    color: white;
+  }
+
+  .whatsapp-link:hover {
+    background: #2CA24F;
+    transform: translateY(-1px);
+  }
+
+  .call-link {
+    background: var(--accent);
+    color: white;
+  }
+
+  .call-link:hover {
+    background: #0062CC;
+    transform: translateY(-1px);
+  }
+
+  /* Divider - Minimal */
+  hr {
+    border: none;
+    height: 1px;
+    background: var(--gray-2);
+    margin: 40px 0;
+  }
+
+  /* Toast notification - Subtle and elegant */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 16px 24px;
+    border-radius: var(--radius);
+    z-index: 1000;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    font-size: 15px;
+  }
+
+  .toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* Empty state - Clean and helpful */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-3);
+    grid-column: 1 / -1;
+  }
+
+  .no-results i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  .no-results h3 {
+    margin-bottom: 8px;
+    color: var(--gray-4);
+  }
+
+  /* Responsive design - Adapts elegantly */
+  @media (max-width: 768px) {
+    #customerPanel {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .filter-controls {
+      flex-direction: column;
+    }
+    
+    .tool-actions {
+      flex-direction: column;
+    }
+    
+    .tool-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container {
+      padding: 16px;
+    }
+    
+    #customerPanel {
+      grid-template-columns: 1fr;
+    }
+    
+    .tool-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .tool-actions-right {
+      margin-top: 16px;
+      width: 100%;
+    }
+    
+    .tool-actions-right .btn {
+      flex: 1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>EdenHub Tools Marketplace</h1>
+</header>
+
+<div class="container">
+
+<!-- Admin Panel Login -->
+<div id="loginPanel">
+  <h2>Admin Access</h2>
+  <input type="password" id="adminPassword" class="input-field" placeholder="Enter Admin Password">
+  <button class="btn btn-primary" onclick="loginAdmin()">Authenticate</button>
+  <p id="loginMsg" style="color:#FF3B30; margin-top:16px;"></p>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel">
+  <h2>Admin Dashboard</h2>
+  <div class="form-group">
+    <label for="toolName">Tool Name</label>
+    <input type="text" id="toolName" class="input-field" placeholder="Tool Name">
+  </div>
+  <div class="form-group">
+    <label for="toolDesc">Description</label>
+    <textarea id="toolDesc" class="input-field" placeholder="Tool Description" rows="3"></textarea>
+  </div>
+  <div class="form-group">
+    <label for="toolImg">Image Filename (optional)</label>
+    <input type="text" id="toolImg" class="input-field" placeholder="Image filename in media/">
+  </div>
+  <div class="form-group">
+    <label for="toolVideo">Video Filename (optional)</label>
+    <input type="text" id="toolVideo" class="input-field" placeholder="Video filename in media/">
+  </div>
+  <div class="form-group">
+    <label for="toolPrice">Price (Ksh)</label>
+    <input type="number" id="toolPrice" class="input-field" placeholder="Price in Ksh">
+  </div>
+  
+  <div class="tool-actions">
+    <button class="btn btn-primary" onclick="addTool()">Add Tool</button>
+    <button class="btn btn-secondary" onclick="downloadCSV()">Export Data</button>
+  </div>
+
+  <div id="toolList"></div>
+</div>
+
+<hr>
+
+<!-- Filter Section -->
+<div class="filter-section">
+  <div class="filter-header">
+    <h3 class="filter-title">Refine Selection</h3>
+  </div>
+  <div class="filter-controls">
+    <div class="filter-group">
+      <label for="sortBy">Sort By</label>
+      <select id="sortBy" class="filter-select" onchange="applyFilters()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="priceHigh">Price: High to Low</option>
+        <option value="priceLow">Price: Low to High</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="priceRange">Price Range</label>
+      <select id="priceRange" class="filter-select" onchange="applyFilters()">
+        <option value="all">All Prices</option>
+        <option value="0-1000">Under 1,000 Ksh</option>
+        <option value="1000-5000">1,000 - 5,000 Ksh</option>
+        <option value="5000-10000">5,000 - 10,000 Ksh</option>
+        <option value="10000+">Over 10,000 Ksh</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="searchTerm">Search</label>
+      <input type="text" id="searchTerm" class="input-field" placeholder="Search tools..." oninput="applyFilters()">
+    </div>
+  </div>
+  <div class="filter-buttons">
+    <button class="btn btn-secondary btn-sm" onclick="resetFilters()">
+      Reset Filters
+    </button>
+  </div>
+</div>
+
+<!-- Customer Panel -->
+<h2>Available Tools</h2>
+<div id="customerPanel"></div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// Admin password and WhatsApp/Call number
+const ADMIN_PASS = "P4ydr666%";
+const CONTACT_NUMBER = "+254768882585";
+const USD_RATE = 150; // 1 USD ≈ 150 Ksh (adjustable)
+
+let tools = []; // Tool data
+
+// Show toast notification
+function showToast(message, duration = 3000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  
+  setTimeout(() => {
+    toast.classList.remove('visible');
+  }, duration);
+}
+
+function loginAdmin(){
+  const pass = document.getElementById('adminPassword').value;
+  if(pass === ADMIN_PASS){
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    showToast('Admin access granted');
+  } else {
+    document.getElementById('loginMsg').innerText = "Incorrect password";
+  }
+}
+
+// Add Tool
+function addTool(){
+  const name = document.getElementById('toolName').value.trim();
+  const desc = document.getElementById('toolDesc').value.trim();
+  const img = document.getElementById('toolImg').value.trim();
+  const video = document.getElementById('toolVideo').value.trim();
+  const priceKsh = document.getElementById('toolPrice').value.trim();
+
+  if(!name || !desc || !priceKsh){ 
+    showToast("Name, Description, and Price are required");
+    return; 
+  }
+  if(!img && !video){ 
+    showToast("At least one of Image or Video must be provided");
+    return; 
+  }
+
+  const priceUSD = (priceKsh / USD_RATE).toFixed(2);
+  const waText = `Hey 👋 I'm interested in ${name}, ${priceKsh} Ksh from EdenHub`;
+  const dateAdded = new Date().toISOString();
+
+  const tool = {name, desc, img, video, priceKsh, priceUSD, wa: waText, dateAdded};
+  tools.push(tool);
+  renderAdminTools();
+  applyFilters(); // Apply filters after adding a new tool
+  showToast(`${name} added successfully`);
+
+  // Clear inputs
+  document.getElementById('toolName').value = "";
+  document.getElementById('toolDesc').value = "";
+  document.getElementById('toolImg').value = "";
+  document.getElementById('toolVideo').value = "";
+  document.getElementById('toolPrice').value = "";
+}
+
+// Render tools in Admin Panel
+function renderAdminTools(){
+  const list = document.getElementById('toolList');
+  list.innerHTML = '';
+  
+  if (tools.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:var(--gray-3);padding:20px;">No tools added yet</p>';
+    return;
+  }
+  
+  tools.forEach((t,i)=>{
+    const date = new Date(t.dateAdded).toLocaleDateString();
+    const div = document.createElement('div');
+    div.className = 'tool-item';
+    div.innerHTML = `
+      <div class="tool-info">
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+        <p><strong>${t.priceKsh} Ksh (${t.priceUSD} USD)</strong> - Added: ${date}</p>
+      </div>
+      <div class="tool-actions-right">
+        <button class="btn btn-secondary btn-sm" onclick="editTool(${i})">Edit</button> 
+        <button class="btn btn-destructive btn-sm" onclick="deleteTool(${i})">Delete</button>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+// Edit Tool
+function editTool(i){
+  const t = tools[i];
+  document.getElementById('toolName').value = t.name;
+  document.getElementById('toolDesc').value = t.desc;
+  document.getElementById('toolImg').value = t.img;
+  document.getElementById('toolVideo').value = t.video;
+  document.getElementById('toolPrice').value = t.priceKsh;
+  
+  // Scroll to form
+  document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+  
+  // Remove the old tool
+  deleteTool(i);
+  showToast(`Editing ${t.name}`);
+}
+
+// Delete Tool
+function deleteTool(i){
+  const toolName = tools[i].name;
+  tools.splice(i,1);
+  renderAdminTools();
+  applyFilters(); // Update filtered view
+  showToast(`${toolName} deleted`);
+}
+
+// Apply filters to tools
+function applyFilters() {
+  const sortBy = document.getElementById('sortBy').value;
+  const priceRange = document.getElementById('priceRange').value;
+  const searchTerm = document.getElementById('searchTerm').value.toLowerCase();
+  
+  let filteredTools = [...tools];
+  
+  // Apply search filter
+  if (searchTerm) {
+    filteredTools = filteredTools.filter(tool => 
+      tool.name.toLowerCase().includes(searchTerm) || 
+      tool.desc.toLowerCase().includes(searchTerm)
+    );
+  }
+  
+  // Apply price filter
+  if (priceRange !== 'all') {
+    filteredTools = filteredTools.filter(tool => {
+      const price = parseInt(tool.priceKsh);
+      if (priceRange === '0-1000') return price < 1000;
+      if (priceRange === '1000-5000') return price >= 1000 && price <= 5000;
+      if (priceRange === '5000-10000') return price >= 5000 && price <= 10000;
+      if (priceRange === '10000+') return price > 10000;
+      return true;
+    });
+  }
+  
+  // Apply sorting
+  filteredTools.sort((a, b) => {
+    if (sortBy === 'newest') return new Date(b.dateAdded) - new Date(a.dateAdded);
+    if (sortBy === 'oldest') return new Date(a.dateAdded) - new Date(b.dateAdded);
+    if (sortBy === 'priceHigh') return parseInt(b.priceKsh) - parseInt(a.priceKsh);
+    if (sortBy === 'priceLow') return parseInt(a.priceKsh) - parseInt(b.priceKsh);
+    if (sortBy === 'name') return a.name.localeCompare(b.name);
+    return 0;
+  });
+  
+  renderCustomerPanel(filteredTools);
+}
+
+// Reset all filters
+function resetFilters() {
+  document.getElementById('sortBy').value = 'newest';
+  document.getElementById('priceRange').value = 'all';
+  document.getElementById('searchTerm').value = '';
+  applyFilters();
+}
+
+// Render Customer Panel with filtered tools
+function renderCustomerPanel(toolsToRender = null){
+  const panel = document.getElementById('customerPanel');
+  const toolsArray = toolsToRender || tools;
+  
+  panel.innerHTML = "";
+  
+  if (toolsArray.length === 0) {
+    panel.innerHTML = `
+      <div class="no-results">
+        <h3>No tools found</h3>
+        <p>Try adjusting your filters or check back later</p>
+      </div>`;
+    return;
+  }
+  
+  toolsArray.forEach(t => {
+    const date = new Date(t.dateAdded).toLocaleDateString();
+    const card = document.createElement('div');
+    card.className = "toolCard";
+    let media = "";
+    
+    if(t.video) {
+      media = `<div class="tool-media"><video controls src="media/${t.video}"></video></div>`;
+    } else if(t.img) {
+      media = `<div class="tool-media"><img src="media/${t.img}" alt="${t.name}"></div>`;
+    } else {
+      media = `<div class="tool-media" style="display:flex;align-items:center;justify-content:center;color:var(--gray-3);">No Media</div>`;
+    }
+
+    card.innerHTML = `
+      ${media}
+      <div class="tool-content">
+        <h3>${t.name}</h3>
+        <p>${t.desc}</p>
+        <div class="tool-price">${parseInt(t.priceKsh).toLocaleString()} Ksh (${t.priceUSD} USD)</div>
+        <div class="tool-date">Added: ${date}</div>
+        <div class="tool-actions-bottom">
+          <a class="tool-link whatsapp-link" href="https://wa.me/${CONTACT_NUMBER}?text=${encodeURIComponent(t.wa)}" target="_blank">
+            WhatsApp
+          </a>
+          <a class="tool-link call-link" href="tel:${CONTACT_NUMBER}">
+            Call
+          </a>
+        </div>
+      </div>`;
+    panel.appendChild(card);
+  });
+}
+
+// Download CSV
+function downloadCSV(){
+  if(tools.length === 0){ 
+    showToast("No tools to export"); 
+    return; 
+  }
+  
+  let csv = "Name,Description,ImageURL,VideoURL,Price_Ksh,Price_USD,Date_Added,WhatsApp_Text\n";
+  tools.forEach(t=>{
+    csv += `"${t.name.replace(/"/g, '""')}","${t.desc.replace(/"/g, '""')}","${t.img}","${t.video}","${t.priceKsh}","${t.priceUSD}","${t.dateAdded}","${t.wa.replace(/"/g, '""')}"\n`;
+  });
+
+  const blob = new Blob([csv], {type: "text/csv"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "edenhub_tools.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  
+  showToast("Data exported successfully");
+}
+
+// Initialize with sample data
+function initializeSampleData() {
+  if (tools.length === 0) {
+    const sampleTools = [
+      {
+        name: "Power Drill Pro",
+        desc: "Heavy-duty cordless drill with 20V battery and 30 accessories",
+        img: "drill.jpg",
+        video: "",
+        priceKsh: "4500",
+        priceUSD: "30.00",
+        wa: "Hey 👋 I'm interested in Power Drill Pro, 4500 Ksh from EdenHub",
+        dateAdded: new Date().toISOString()
+      },
+      {
+        name: "Laser Measuring Tool",
+        desc: "Digital laser distance measure with 50m range and LCD display",
+        img: "laser.jpg",
+        video: "",
+        priceKsh: "6500",
+        priceUSD: "43.33",
+        wa: "Hey 👋 I'm interested in Laser Measuring Tool, 6500 Ksh from EdenHub",
+        dateAdded: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+      },
+      {
+        name: "Angle Grinder",
+        desc: "850W angle grinder with safety guard and 5 cutting discs",
+        img: "grinder.jpg",
+        video: "grinder.mp4",
+        priceKsh: "3200",
+        priceUSD: "21.33",
+        wa: "Hey 👋 I'm interested in Angle Grinder, 3200 Ksh from EdenHub",
+        dateAdded: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+      }
+    ];
+    
+    tools = sampleTools;
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  // Add event listeners for Enter key in admin login
+  document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      loginAdmin();
+    }
+  });
+  
+  // Initialize with sample data if empty
+  initializeSampleData();
+  
+  renderAdminTools();
+  applyFilters();
+});
+</script>
+
+</body>
+</html>
